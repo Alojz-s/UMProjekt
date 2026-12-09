@@ -56,8 +56,23 @@ needs about 12 GB VRAM); override values with `--set key=value`.
 
 ## Demo (web interface)
 
+A FastAPI backend (`app.py`) serves the model and a lightweight Polish frontend (`web/`,
+plain HTML/CSS/JS, no build step).
+
 ```powershell
 pip install -e ".[app]"
-python demo.py                  # Gradio UI at http://127.0.0.1:7860, examples from samples/
-python demo.py --cli samples    # no GUI, saves results to out/
+python app.py                   # http://127.0.0.1:8000, opens the browser
+python app.py --no-browser --port 8080
 ```
+
+The model is loaded once at startup. API:
+
+- `POST /predict` - `multipart/form-data` with `file` (JPG/PNG/WEBP/BMP, max 15 MB) and optional
+  `conf` (default `0.25`). Returns `width`, `height`, `conf`, `inference_ms` and `detections`
+  (`class_id`, `class_name`, `confidence`, `bbox` `[x1, y1, x2, y2]`, mask `polygon` `[[x, y], ...]`),
+  all coordinates in pixels of the original image. Errors: `400` empty file, `413` file too large,
+  `415` unsupported format, `422` corrupted image or invalid `conf`.
+- `GET /samples` - list of example images; the files are served from `/samples/<name>`.
+
+The frontend sends images with a low `conf` and filters detections, toggles classes and draws the
+masks on the client, so changing the threshold does not re-upload the image.

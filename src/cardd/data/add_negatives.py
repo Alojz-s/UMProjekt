@@ -2,8 +2,8 @@
 
 CarDD contains almost only damaged cars, so a model trained on it alone flags reflections and
 intact lamps as damage. This script samples undamaged-car photos from a folder (by default the
-``F_Normal``/``R_Normal`` classes of the Hugging Face dataset ``DrBimmer/comprehensive-car-damage``,
-see ``docs/decisions.md``) and
+``F_Normal``/``R_Normal`` classes of the Hugging Face dataset ``DrBimmer/comprehensive-car-damage``)
+and
 
 * copies ``--n-train`` of them into ``<dataset>/images/train`` with an EMPTY label file (YOLO
   treats such images as background), and

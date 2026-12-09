@@ -1,0 +1,132 @@
+{
+  "weights": "runs/yolo26m_seg_negatives_colab/weights/best.pt",
+  "split": "test",
+  "imgsz": 640,
+  "conf": 0.001,
+  "iou": 0.7,
+  "overall": {
+    "box": {
+      "precision": 0.754,
+      "recall": 0.69536,
+      "mAP50": 0.74677,
+      "mAP50-95": 0.5528
+    },
+    "mask": {
+      "precision": 0.75,
+      "recall": 0.69224,
+      "mAP50": 0.73252,
+      "mAP50-95": 0.5129
+    }
+  },
+  "per_class": [
+    {
+      "Class": "dent",
+      "Images": 157,
+      "Instances": 236,
+      "Box-P": 0.71995,
+      "Box-R": 0.61017,
+      "Box-F1": 0.66053,
+      "mAP50": 0.67339,
+      "mAP75": 0.4102,
+      "mAP50-95": 0.40829,
+      "Mask-P": 0.72995,
+      "Mask-R": 0.61864,
+      "Mask-F1": 0.6697,
+      "Mask-mAP50": 0.65716,
+      "Mask-mAP75": 0.38346,
+      "Mask-mAP50-95": 0.37462
+    },
+    {
+      "Class": "scratch",
+      "Images": 183,
+      "Instances": 307,
+      "Box-P": 0.65848,
+      "Box-R": 0.61889,
+      "Box-F1": 0.63807,
+      "mAP50": 0.66714,
+      "mAP75": 0.36235,
+      "mAP50-95": 0.37665,
+      "Mask-P": 0.64809,
+      "Mask-R": 0.60912,
+      "Mask-F1": 0.628,
+      "Mask-mAP50": 0.64361,
+      "Mask-mAP75": 0.27907,
+      "Mask-mAP50-95": 0.3114
+    },
+    {
+      "Class": "crack",
+      "Images": 48,
+      "Instances": 70,
+      "Box-P": 0.62586,
+      "Box-R": 0.45714,
+      "Box-F1": 0.52836,
+      "mAP50": 0.52592,
+      "mAP75": 0.34352,
+      "mAP50-95": 0.32083,
+      "Mask-P": 0.6063,
+      "Mask-R": 0.44286,
+      "Mask-F1": 0.51185,
+      "Mask-mAP50": 0.49441,
+      "Mask-mAP75": 0.16129,
+      "Mask-mAP50-95": 0.21516
+    },
+    {
+      "Class": "glass_shatter",
+      "Images": 71,
+      "Instances": 71,
+      "Box-P": 0.90311,
+      "Box-R": 0.97183,
+      "Box-F1": 0.93621,
+      "mAP50": 0.972,
+      "mAP75": 0.96832,
+      "mAP50-95": 0.90177,
+      "Mask-P": 0.90311,
+      "Mask-R": 0.97183,
+      "Mask-F1": 0.93621,
+      "Mask-mAP50": 0.972,
+      "Mask-mAP75": 0.96832,
+      "Mask-mAP50-95": 0.90973
+    },
+    {
+      "Class": "lamp_broken",
+      "Images": 65,
+      "Instances": 69,
+      "Box-P": 0.86258,
+      "Box-R": 0.81876,
+      "Box-F1": 0.8401,
+      "mAP50": 0.89543,
+      "mAP75": 0.81789,
+      "mAP50-95": 0.75647,
+      "Mask-P": 0.86258,
+      "Mask-R": 0.81876,
+      "Mask-F1": 0.8401,
+      "Mask-mAP50": 0.89543,
+      "Mask-mAP75": 0.85415,
+      "Mask-mAP50-95": 0.75359
+    }
+  ],
+  "speed_ms_per_image": {
+    "preprocess": 1.64,
+    "inference": 26.57,
+    "loss": 0.0,
+    "postprocess": 1.54
+  },
+  "false_positives_on_intact_cars": {
+    "0.25": {
+      "images": 100,
+      "images_with_detections": 1,
+      "detections": 1,
+      "by_class": {
+        "scratch": 1
+      }
+    },
+    "0.5": {
+      "images": 100,
+      "images_with_detections": 1,
+      "detections": 1,
+      "by_class": {
+        "scratch": 1
+      }
+    }
+  }
+}

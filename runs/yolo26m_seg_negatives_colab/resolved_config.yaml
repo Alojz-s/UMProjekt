@@ -1,0 +1,11 @@
+model: yolo26m-seg.pt
+data: /content/drive/MyDrive/cardd/runs/yolo26m_seg_negatives_colab/data_resolved.yaml
+imgsz: 640
+epochs: 50
+batch: 16
+workers: 2
+amp: true
+seed: 42
+deterministic: true
+project: /content/drive/MyDrive/cardd/runs
+name: yolo26m_seg_negatives_colab

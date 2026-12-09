@@ -1,0 +1,18 @@
+{
+  "run_name": "yolo26m_seg_negatives_colab",
+  "ultralytics": "8.4.212",
+  "torch": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "gpu_name": "Tesla T4",
+  "peak_vram_mb": 12197.7,
+  "epochs_run": 50,
+  "total_training_minutes": 159.48,
+  "mean_seconds_per_epoch": 191.4,
+  "best_epoch": 50,
+  "best_metrics": {
+    "box_mAP50": 0.74078,
+    "box_mAP50-95": 0.55731,
+    "mask_mAP50": 0.72812,
+    "mask_mAP50-95": 0.52322
+  }
+}

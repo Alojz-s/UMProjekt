@@ -159,9 +159,6 @@ ENV/
 env.bak/
 venv.bak/
 
-# Conda environments
-conda-meta/
-
 # Spyder project settings
 .spyderproject
 .spyproject
@@ -221,3 +218,65 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project specific ---
+# Dataset (CarDD licence forbids redistribution) and generated data
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+# Training outputs and model weights
+runs/*
+!runs/.gitkeep
+*.pt
+*.onnx
+*.engine
+# Experiment trackers
+wandb/
+lightning_logs/
+.ruff_cache/
+.mypy_cache/
+
+# One-off local scripts
+scripts/create_issues.*
+scripts/edit_issues.*
+
+# Generated overlay QA images
+docs/figures/overlays/
+
+# Experiment tracking / training artifacts
+mlruns/
+tensorboard/
+events.out.tfevents.*
+*.pth
+*.ckpt
+*.safetensors
+*.weights
+*.torchscript
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Tool caches
+.benchmarks/
+
+# Generated figures
+docs/figures/*.png
+
+# Colab (temporary): packed dataset for upload and the training notebook
+*.tar
+notebooks/colab_train.ipynb
+
+# Local demo output and archives
+out/
+*.zip
+
+# Keep the final trained run (course submission): results and weights
+!runs/yolo26m_seg_negatives_colab/
+!runs/eval/
+!runs/yolo26m_seg_negatives_colab/weights/
+!runs/yolo26m_seg_negatives_colab/weights/best.pt

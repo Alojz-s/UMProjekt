@@ -1,0 +1,15 @@
+# YOLO26m-seg on CarDD + 200 undamaged-car negatives. Passed to `model.train(**cfg)`.
+# Run `python -m cardd.data.add_negatives` before training.
+# The reported run (runs/yolo26m_seg_negatives_colab) used this config on a Google Colab Tesla T4
+# with `data` and `project` overridden to Google Drive paths (see runs/.../resolved_config.yaml).
+model: yolo26m-seg.pt
+data: configs/data.yaml
+imgsz: 640
+epochs: 50
+batch: 16 # about 12 GB VRAM at 640; does not fit a 6 GB laptop GPU
+workers: 2
+amp: true
+seed: 42
+deterministic: true
+project: runs
+name: yolo26m_seg_negatives_colab

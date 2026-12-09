@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Wykrywanie uszkodzeń karoserii</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151a24'/%3E%3Cpath d='M6 20l3-7h14l3 7v4H6z' fill='none' stroke='%237c9cff' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='24' r='2' fill='%237c9cff'/%3E%3Ccircle cx='21' cy='24' r='2' fill='%237c9cff'/%3E%3Cpath d='M17 9l-2 3 3 1-2 3' fill='none' stroke='%23f97316' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6 20l3-7h14l3 7v4H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="11" cy="24" r="2" fill="currentColor"/><circle cx="21" cy="24" r="2" fill="currentColor"/>
+        <path d="M17 7l-2 3 3 1-2 3" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Wykrywanie uszkodzeń karoserii</h1>
+        <p class="subtitle">Segmentacja instancji · YOLO26m-seg · 5 klas uszkodzeń</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card upload-card" aria-labelledby="upload-title">
+      <h2 id="upload-title" class="card-title">Zdjęcie samochodu</h2>
+      <label id="dropzone" class="dropzone" for="file-input" tabindex="0">
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
+        <svg class="dz-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 16V4m0 0l-4 4m4-4l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="dz-main">Przeciągnij i upuść zdjęcie tutaj</span>
+        <span class="dz-sub">lub <span class="link">wybierz plik</span> · możesz też wkleić obraz (Ctrl+V)</span>
+        <span class="dz-hint">JPG, PNG, WEBP, BMP · maks. 15 MB</span>
+      </label>
+
+      <div class="samples-head">
+        <h3>Przykłady</h3>
+        <span class="muted small">kliknij, aby przeanalizować</span>
+      </div>
+      <div id="samples" class="samples" role="list" aria-label="Przykładowe zdjęcia">
+        <p class="muted small">Ładowanie przykładów…</p>
+      </div>
+    </section>
+
+    <section class="card viewer-card" aria-labelledby="viewer-title">
+      <div class="viewer-head">
+        <h2 id="viewer-title" class="card-title">Wynik segmentacji</h2>
+        <div id="file-name" class="muted small file-name"></div>
+      </div>
+
+      <div id="placeholder" class="placeholder">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4 3 2 4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <p>Wgraj zdjęcie lub wybierz przykład, aby zobaczyć wykryte uszkodzenia.</p>
+      </div>
+
+      <div id="stage-wrap" class="stage-wrap" hidden>
+        <div id="stage" class="stage">
+          <img id="before-img" class="layer" alt="Zdjęcie przed analizą">
+          <canvas id="after-canvas" class="layer after" aria-label="Zdjęcie z zaznaczonymi uszkodzeniami"></canvas>
+          <div id="divider" class="divider" role="slider" tabindex="0" aria-label="Porównanie przed i po"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%"><span class="knob">
+            <svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span></div>
+          <span class="tag tag-before">Przed</span>
+          <span class="tag tag-after">Po</span>
+          <div id="loading" class="overlay" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <span>Analizuję zdjęcie…</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <aside class="card panel" aria-labelledby="panel-title">
+      <h2 id="panel-title" class="card-title">Wyniki</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="stat-count">–</span>
+          <span class="stat-label" id="stat-count-label">uszkodzeń</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-time">–</span>
+          <span class="stat-label">czas inferencji</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-size">–</span>
+          <span class="stat-label">rozdzielczość</span>
+        </div>
+      </div>
+
+      <div class="control">
+        <div class="control-row">
+          <label for="conf">Próg pewności</label>
+          <output id="conf-value" for="conf">25%</output>
+        </div>
+        <input id="conf" type="range" min="0.05" max="0.95" step="0.01" value="0.25">
+      </div>
+
+      <div class="control">
+        <div class="control-row">
+          <label for="opacity">Krycie masek</label>
+          <output id="opacity-value" for="opacity">45%</output>
+        </div>
+        <input id="opacity" type="range" min="0" max="0.9" step="0.05" value="0.45">
+      </div>
+
+      <label class="switch">
+        <input id="show-labels" type="checkbox" checked>
+        <span class="switch-track" aria-hidden="true"></span>
+        <span>Etykiety na zdjęciu</span>
+      </label>
+
+      <h3 class="section-title">Klasy <span class="muted small">(kliknij, aby ukryć / pokazać)</span></h3>
+      <div id="classes" class="classes" role="group" aria-label="Przełączniki klas i legenda kolorów"></div>
+
+      <h3 class="section-title">Lista wykryć</h3>
+      <ol id="detections" class="detections"></ol>
+      <p id="detections-empty" class="muted small empty-list">Brak danych – przeanalizuj zdjęcie.</p>
+    </aside>
+  </main>
+
+  <footer class="footer muted small">
+    Model YOLO26m-seg wytrenowany na zbiorze CarDD · wyniki mają charakter poglądowy
+  </footer>
+</body>
+</html>

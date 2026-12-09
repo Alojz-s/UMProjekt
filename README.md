@@ -16,7 +16,7 @@ This is a trimmed copy of the project containing only the final model.
   `args.yaml`, `resolved_config.yaml`, `run_summary.json`, curves, sample batches,
   `weights/best.pt`
 - `runs/eval/` - evaluation on the test split (`evaluation.json`, per-class CSV, confusion matrix, PR curves)
-- `docs/experiments.md` - results summary, `docs/decisions.md` - design decisions
+- `docs/experiments.md` - what the model was trained on and the results
 - `tests/` - unit tests (`pytest`)
 
 ## Results (test split, imgsz 640)
